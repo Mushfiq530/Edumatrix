@@ -1,0 +1,12 @@
+<resources>
+
+    <!-- Base application theme. The teal window background doubles as the launch screen
+         while JavaScript loads, so the app never flashes white. -->
+    <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
+        <item name="android:windowBackground">@color/brand</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/brand</item>
+    </style>
+
+</resources>

@@ -1,0 +1,318 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edumatrix - Online Learning Platform</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===== LANDING PAGE (visible when not logged in) ===== -->
+<div id="landingPage">
+
+  <!-- Navigation -->
+  <nav class="navbar" id="mainNav">
+    <div class="nav-container">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <div class="matrix-grid"></div>
+          <span class="logo-text">Edumatrix</span>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#library">Library</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn btn-outline" onclick="openAuthModal('login')">Login</button>
+        <button class="btn btn-primary" onclick="openAuthModal('signup')">Sign Up</button>
+      </div>
+      <div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-bg"><div class="particle" id="particles"></div></div>
+    <div class="hero-content">
+      <div class="hero-logo"><canvas id="logoCanvas" width="200" height="200"></canvas></div>
+      <h1 class="hero-title"><span class="title-line">Welcome to</span><span class="title-main">Edu<span class="highlight">matrix</span></span></h1>
+      <p class="hero-subtitle">Empowering Minds Through Digital Innovation</p>
+      <p class="hero-desc">An advanced online learning platform that combines AI-powered assistance, a vast digital library, and interactive courses to transform education.</p>
+      <div class="hero-actions">
+        <a href="#courses" class="btn btn-primary btn-lg">Explore Courses</a>
+        <a href="#library" class="btn btn-outline btn-lg">Visit Library</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><span class="stat-num" data-target="500">0</span><span class="stat-plus">+</span><span class="stat-label">Courses</span></div>
+        <div class="stat-item"><span class="stat-num" data-target="50">0</span><span class="stat-plus">K+</span><span class="stat-label">Students</span></div>
+        <div class="stat-item"><span class="stat-num" data-target="1000">0</span><span class="stat-plus">+</span><span class="stat-label">Books</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="features">
+    <div class="section-header"><h2>Why <span class="highlight">Edumatrix</span>?</h2><p>Our Unique Selling Propositions that set us apart</p></div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon ai-icon"></div><h3>AI Learning Assistant</h3><p>24/7 AI-powered chatbot with mathematics knowledge and academic support</p></div>
+      <div class="feature-card"><div class="feature-icon lib-icon"></div><h3>Digital Library</h3><p>Buy and access 1000+ academic books with instant delivery</p></div>
+      <div class="feature-card"><div class="feature-icon inter-icon"></div><h3>Interactive Courses</h3><p>Hands-on learning with real-time feedback and progress tracking</p></div>
+      <div class="feature-card"><div class="feature-icon cert-icon"></div><h3>Role-based Panels</h3><p>Student, Teacher & Admin dashboards with tailored features</p></div>
+      <div class="feature-card"><div class="feature-icon comm-icon"></div><h3>Video Learning</h3><p>Stream course videos with progress tracking and bookmarks</p></div>
+      <div class="feature-card"><div class="feature-icon anal-icon"></div><h3>Analytics</h3><p>Track earnings, students, purchases with detailed reports</p></div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section id="courses" class="courses">
+    <div class="section-header"><h2>Popular <span class="highlight">Courses</span></h2><p>Start learning from our top-rated courses</p></div>
+    <div class="courses-grid" id="coursesGrid"></div>
+  </section>
+
+  <!-- Library -->
+  <section id="library" class="library">
+    <div class="section-header"><h2>Digital <span class="highlight">Library</span></h2><p>Browse, buy, and read from our extensive collection</p></div>
+    <div class="library-controls">
+      <div class="search-box"><input type="text" id="bookSearch" placeholder="Search books by title, author..." oninput="filterBooks()"><span class="search-icon">&#128269;</span></div>
+      <div class="filter-controls">
+        <select id="categoryFilter" onchange="filterBooks()">
+          <option value="all">All Categories</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="Physics">Physics</option>
+          <option value="Engineering">Engineering</option>
+          <option value="Business">Business</option>
+        </select>
+      </div>
+    </div>
+    <div class="books-grid" id="booksContainer"></div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="section-header"><h2>Get In <span class="highlight">Touch</span></h2><p>Have questions? We'd love to hear from you</p></div>
+    <div class="contact-container">
+      <form class="contact-form" onsubmit="handleContact(event)">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <select required><option value="">Select Subject</option><option>Courses</option><option>Library</option><option>Technical</option><option>Other</option></select>
+        <textarea rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+      </form>
+      <div class="contact-info">
+        <div class="info-item"><span class="info-icon">&#128205;</span><div><h4>Address</h4><p>123 Education Lane, Knowledge City</p></div></div>
+        <div class="info-item"><span class="info-icon">&#128222;</span><div><h4>Phone</h4><p>+880 1234 567890</p></div></div>
+        <div class="info-item"><span class="info-icon">&#9993;</span><div><h4>Email</h4><p>support@edumatrix.com</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section"><div class="logo-icon footer-logo"><div class="matrix-grid small"></div><span class="logo-text">Edumatrix</span></div><p>Empowering minds through digital innovation. Your journey to knowledge starts here.</p></div>
+      <div class="footer-section"><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#courses">Courses</a></li><li><a href="#library">Library</a></li><li><a href="#features">Features</a></li></ul></div>
+      <div class="footer-section"><h4>Resources</h4><ul><li><a href="#">Help Center</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li><li><a href="#">FAQ</a></li></ul></div>
+      <div class="footer-section"><h4>Connect</h4><div class="social-links"><a href="#" class="social-link">FB</a><a href="#" class="social-link">TW</a><a href="#" class="social-link">IG</a><a href="#" class="social-link">LN</a></div></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 Edumatrix. All rights reserved. | Made with &#10084; for education</p></div>
+  </footer>
+</div>
+
+<!-- ===== AUTH MODAL ===== -->
+<div class="modal" id="authModal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeAuthModal()">&times;</span>
+    <div class="modal-tabs">
+      <button class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
+      <button class="tab-btn" onclick="switchAuthTab('signup')">Sign Up</button>
+    </div>
+    <form id="loginForm" class="auth-form active-form" onsubmit="handleLogin(event)">
+      <h3>Welcome Back!</h3>
+      <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="Enter your email" required></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPassword" placeholder="Enter your password" required></div>
+      <div class="form-group"><label>Login as</label><select id="loginRole"><option value="student">Student</option><option value="teacher">Teacher</option><option value="admin">Admin</option></select></div>
+      <button type="submit" class="btn btn-primary btn-full">Login</button>
+    </form>
+    <form id="signupForm" class="auth-form" onsubmit="handleSignup(event)">
+      <h3>Create Account</h3>
+      <div class="form-group"><label>Full Name</label><input type="text" id="signupName" placeholder="Enter your name" required></div>
+      <div class="form-group"><label>Email</label><input type="email" id="signupEmail" placeholder="Enter your email" required></div>
+      <div class="form-group"><label>Password</label><input type="password" id="signupPassword" placeholder="Create a password" required></div>
+      <div class="form-group"><label>Role</label><select id="signupRole"><option value="student">Student</option><option value="teacher">Apply as Teacher</option></select></div>
+      <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== BKASH PAYMENT MODAL ===== -->
+<div class="modal" id="bkashModal">
+  <div class="modal-content" style="max-width:440px">
+    <span class="modal-close" onclick="closeBkashModal()">&times;</span>
+    <div style="text-align:center;margin-bottom:1.2rem">
+      <div style="font-size:2.5rem;margin-bottom:0.5rem">&#128179;</div>
+      <h3 style="font-family:'Rajdhani',sans-serif;font-size:1.4rem">bkash Payment</h3>
+      <p style="color:var(--text-muted);font-size:0.85rem">Send the exact amount to the bkash number below, then enter the Transaction ID</p>
+    </div>
+    <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:1rem;margin-bottom:1rem">
+      <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:0.5rem"><span style="color:var(--text-muted)">Item:</span><span id="bkashItemName" style="font-weight:600"></span></div>
+      <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:0.5rem"><span style="color:var(--text-muted)">Amount:</span><span id="bkashAmount" style="font-weight:700;color:var(--secondary);font-family:'Orbitron',sans-serif;font-size:1.1rem"></span></div>
+      <div style="display:flex;justify-content:space-between;font-size:0.85rem"><span style="color:var(--text-muted)">Merchant:</span><span style="font-weight:600">Edumatrix</span></div>
+    </div>
+    <div style="background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.2);border-radius:10px;padding:0.8rem 1rem;margin-bottom:1rem;text-align:center">
+      <div style="font-size:0.75rem;color:var(--gold-light);margin-bottom:0.2rem">Send payment to this bkash Number</div>
+      <div style="font-family:'Orbitron',sans-serif;font-size:1.3rem;font-weight:700;color:var(--gold);letter-spacing:2px">017XX-XXXXXX</div>
+    </div>
+    <form onsubmit="confirmBkashPayment(event)">
+      <div class="form-group">
+        <label>bkash Transaction ID (TrxID)</label>
+        <input type="text" id="bkashTrxID" placeholder="e.g. A7D8E9F1" required style="text-transform:uppercase;letter-spacing:1px">
+      </div>
+      <input type="hidden" id="bkashItemType">
+      <input type="hidden" id="bkashItemId">
+      <input type="hidden" id="bkashItemPrice">
+      <div style="display:flex;gap:0.8rem">
+        <button type="submit" class="btn btn-primary" style="flex:1">Confirm Payment</button>
+        <button type="button" class="btn btn-outline" onclick="closeBkashModal()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== STUDENT DASHBOARD ===== -->
+<div id="studentDashboard" class="dashboard" style="display:none;">
+  <div class="dash-sidebar">
+    <div class="dash-logo"><div class="matrix-grid small"></div><span class="logo-text">Edumatrix</span></div>
+    <ul class="dash-nav">
+      <li class="dash-nav-item active" onclick="switchDashTab('student','overview')"><span class="dash-icon">&#127968;</span> Overview</li>
+      <li class="dash-nav-item" onclick="switchDashTab('student','mycourses')"><span class="dash-icon">&#128218;</span> My Courses</li>
+      <li class="dash-nav-item" onclick="switchDashTab('student','library')"><span class="dash-icon">&#128218;</span> Library</li>
+      <li class="dash-nav-item" onclick="switchDashTab('student','purchases')"><span class="dash-icon">&#128230;</span> My Purchases</li>
+      <li class="dash-nav-item" onclick="switchDashTab('student','videos')"><span class="dash-icon">&#127909;</span> Watch Videos</li>
+      <li class="dash-nav-item" onclick="switchDashTab('student','report')"><span class="dash-icon">&#128196;</span> Report Issue</li>
+      <li class="dash-nav-item" onclick="switchDashTab('student','profile')"><span class="dash-icon">&#128100;</span> Profile</li>
+    </ul>
+    <div class="dash-sidebar-footer">
+      <button class="btn btn-outline btn-full" onclick="handleLogout()">Logout</button>
+    </div>
+  </div>
+  <div class="dash-main">
+    <div class="dash-topbar"><h2 id="dashTitle">Student Overview</h2><div><span id="studentNameDisplay"></span> <span class="badge badge-student">Student</span></div></div>
+    <div class="dash-content" id="studentContent"></div>
+  </div>
+  <button class="dash-toggle" onclick="toggleSidebar()">&#9776;</button>
+</div>
+
+<!-- ===== TEACHER DASHBOARD ===== -->
+<div id="teacherDashboard" class="dashboard" style="display:none;">
+  <div class="dash-sidebar">
+    <div class="dash-logo"><div class="matrix-grid small"></div><span class="logo-text">Edumatrix</span></div>
+    <ul class="dash-nav">
+      <li class="dash-nav-item active" onclick="switchDashTab('teacher','overview')"><span class="dash-icon">&#127968;</span> Overview</li>
+      <li class="dash-nav-item" onclick="switchDashTab('teacher','courses')"><span class="dash-icon">&#128218;</span> My Courses</li>
+      <li class="dash-nav-item" onclick="switchDashTab('teacher','create')"><span class="dash-icon">&#10133;</span> Create Course</li>
+      <li class="dash-nav-item" onclick="switchDashTab('teacher','upload')"><span class="dash-icon">&#127909;</span> Add Lesson</li>
+      <li class="dash-nav-item" onclick="switchDashTab('teacher','wallet')"><span class="dash-icon">&#128176;</span> My Wallet</li>
+      <li class="dash-nav-item" onclick="switchDashTab('teacher','students')"><span class="dash-icon">&#128101;</span> My Students</li>
+      <li class="dash-nav-item" onclick="switchDashTab('teacher','profile')"><span class="dash-icon">&#128100;</span> Profile</li>
+    </ul>
+    <div class="dash-sidebar-footer">
+      <button class="btn btn-outline btn-full" onclick="handleLogout()">Logout</button>
+    </div>
+  </div>
+  <div class="dash-main">
+    <div class="dash-topbar"><h2 id="teacherDashTitle">Teacher Overview</h2><div><span id="teacherNameDisplay"></span> <span class="badge badge-teacher">Teacher</span></div></div>
+    <div class="dash-content" id="teacherContent"></div>
+  </div>
+  <button class="dash-toggle" onclick="toggleSidebar()">&#9776;</button>
+</div>
+
+<!-- ===== ADMIN DASHBOARD ===== -->
+<div id="adminDashboard" class="dashboard" style="display:none;">
+  <div class="dash-sidebar">
+    <div class="dash-logo"><div class="matrix-grid small"></div><span class="logo-text">Edumatrix</span></div>
+    <ul class="dash-nav">
+      <li class="dash-nav-item active" onclick="switchDashTab('admin','overview')"><span class="dash-icon">&#127968;</span> Overview</li>
+      <li class="dash-nav-item" onclick="switchDashTab('admin','users')"><span class="dash-icon">&#128101;</span> Users</li>
+      <li class="dash-nav-item" onclick="switchDashTab('admin','courses')"><span class="dash-icon">&#128218;</span> Courses</li>
+      <li class="dash-nav-item" onclick="switchDashTab('admin','books')"><span class="dash-icon">&#128218;</span> Books</li>
+      <li class="dash-nav-item" onclick="switchDashTab('admin','teachers')"><span class="dash-icon">&#127891;</span> Teachers</li>
+      <li class="dash-nav-item" onclick="switchDashTab('admin','logs')"><span class="dash-icon">&#128214;</span> Login Logs</li>
+      <li class="dash-nav-item" onclick="switchDashTab('admin','reports')"><span class="dash-icon">&#128200;</span> Reports</li>
+      <li class="dash-nav-item" onclick="switchDashTab('admin','settings')"><span class="dash-icon">&#9881;</span> Settings</li>
+    </ul>
+    <div class="dash-sidebar-footer">
+      <button class="btn btn-outline btn-full" onclick="handleLogout()">Logout</button>
+    </div>
+  </div>
+  <div class="dash-main">
+    <div class="dash-topbar"><h2 id="adminDashTitle">Admin Overview</h2><div><span id="adminNameDisplay"></span> <span class="badge badge-admin">Admin</span></div></div>
+    <div class="dash-content" id="adminContent"></div>
+  </div>
+  <button class="dash-toggle" onclick="toggleSidebar()">&#9776;</button>
+</div>
+
+<!-- ===== VIDEO PLAYER MODAL ===== -->
+<div class="modal" id="videoModal">
+  <div class="modal-content video-modal-content">
+    <span class="modal-close" onclick="closeVideoModal()">&times;</span>
+    <h3 id="videoModalTitle">Course Video</h3>
+    <div class="video-container">
+      <div class="video-placeholder" id="videoPlayer">
+        <div class="video-controls-bar">
+          <div class="video-progress"><div class="video-progress-fill" id="videoProgressFill" style="width:0%"></div></div>
+          <div class="video-buttons">
+            <button onclick="toggleVideoPlay()" id="playBtn">&#9654;</button>
+            <span id="videoTimeDisplay">00:00 / 15:30</span>
+            <button onclick="closeVideoModal()">&#10006;</button>
+          </div>
+        </div>
+        <div class="video-screen" id="videoScreen">
+          <div class="video-center-play" onclick="toggleVideoPlay()">&#9654;</div>
+          <div class="video-lesson-info" id="lessonInfo">
+            <h3 id="videoLessonTitle">Lesson Title</h3>
+            <p id="videoLessonDesc">Lesson description goes here...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="video-sidebar" id="videoPlaylist">
+      <h4>Course Lessons</h4>
+      <div id="playlistItems"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AI CHATBOT ===== -->
+<div class="chatbot-widget" id="chatbotWidget">
+  <div class="chatbot-header" onclick="toggleChatbot()">
+    <div class="chatbot-header-left"><div class="chatbot-avatar">AI</div><div><span class="chatbot-name">EduBot</span><span class="chatbot-status">Online</span></div></div>
+    <div class="chatbot-controls"><span id="chatToggleIcon">&#8722;</span></div>
+  </div>
+  <div class="chatbot-body" id="chatbotBody">
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot"><div class="msg-content">Hello! I'm EduBot. I can help with math problems, courses, books & more!</div><span class="msg-time">Just now</span></div>
+    </div>
+    <div class="chat-quick-replies">
+      <button onclick="sendQuickMsg('What is 2+2?')">2+2</button>
+      <button onclick="sendQuickMsg('Explain Pythagorean theorem')">Pythagorean</button>
+      <button onclick="sendQuickMsg('Solve: 5x + 3 = 18')">Solve</button>
+      <button onclick="sendQuickMsg('Suggest books')">Books</button>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Ask me anything..." onkeypress="if(event.key==='Enter') sendMessage()">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+</div>
+<div class="chatbot-fab" id="chatbotFab" onclick="toggleChatbot()"><span>&#128172;</span></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
