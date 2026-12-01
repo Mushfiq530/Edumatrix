@@ -1,6 +1,7 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import * as Keychain from 'react-native-keychain';
 import { getApiBaseUrl } from '../config';
+import { withTimeout } from '../utils/timeout';
 
 // ADR-006: Keychain holds ONLY the two JWTs. No business data is ever cached on the device.
 const SERVICE = 'edumatrix.tokens';
@@ -11,17 +12,19 @@ let onSessionExpired: () => void = () => {};
 export const setSessionExpiredHandler = (fn: () => void) => { onSessionExpired = fn; };
 
 export async function loadTokens(): Promise<Tokens | null> {
-  const saved = await Keychain.getGenericPassword({ service: SERVICE });
-  memory = saved ? (JSON.parse(saved.password) as Tokens) : null;
+  try {
+    const saved = await withTimeout(Keychain.getGenericPassword({ service: SERVICE }), 4000, false as const);
+    memory = saved ? (JSON.parse(saved.password) as Tokens) : null;
+  } catch { memory = null; }
   return memory;
 }
 export async function saveTokens(t: Tokens) {
   memory = t;
-  await Keychain.setGenericPassword('session', JSON.stringify(t), { service: SERVICE });
+  try { await withTimeout(Keychain.setGenericPassword('session', JSON.stringify(t), { service: SERVICE }), 4000, false as const); } catch { /* stay signed in for this run */ }
 }
 export async function clearTokens() {
   memory = null;
-  await Keychain.resetGenericPassword({ service: SERVICE });
+  try { await withTimeout(Keychain.resetGenericPassword({ service: SERVICE }), 4000, false as const); } catch { /* ignore */ }
 }
 
 export const api = axios.create({ timeout: 15000 });
