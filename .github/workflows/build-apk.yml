@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, master]
-    paths: ['mobile/**']
+    paths: ['mobile/**', '.github/workflows/**']
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -19,6 +19,10 @@ jobs:
       - name: Accept Android SDK licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - run: npm install --legacy-peer-deps --no-audit --no-fund
+      # Fail fast (in ~1 minute) on code errors that would otherwise only show up on the phone,
+      # e.g. a layout style animated with the native driver.
+      - run: npm run typecheck
+      - run: npm run test:smoke
       - run: chmod +x android/gradlew
       - run: cd android && ./gradlew assembleRelease --no-daemon
       - uses: actions/upload-artifact@v4

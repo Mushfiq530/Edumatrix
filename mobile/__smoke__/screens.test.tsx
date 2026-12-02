@@ -37,7 +37,7 @@ api.defaults.adapter = async (cfg: any) => {
 
 jest.mock('../src/auth/AuthContext', () => {
   const role = () => (global as any).__role ?? 'student';
-  return { useAuth: () => ({ user: { id: 9, name: 'Rahul Verma', email: 'r@x.com', role: role() }, signIn: jest.fn(), signUp: jest.fn(), signOut: jest.fn(), refreshSession: jest.fn(), applySession: jest.fn(), deleteAccount: jest.fn(), booting: false, bootError: false, retryBoot: jest.fn() }) };
+  return { useAuth: () => ({ user: (global as any).__signedOut ? null : { id: 9, name: 'Rahul Verma', email: 'r@x.com', role: role() }, signIn: jest.fn(), signUp: jest.fn(), signOut: jest.fn(), refreshSession: jest.fn(), applySession: jest.fn(), deleteAccount: jest.fn(), booting: false, bootError: false, retryBoot: jest.fn() }) };
 });
 jest.mock('@react-navigation/native', () => ({ ...jest.requireActual('@react-navigation/native'), useFocusEffect: () => undefined }));
 
@@ -102,3 +102,28 @@ test('server url normalisation', () => {
   expect(normaliseServerUrl('')).toBeNull();
 });
 test('taka', () => { expect(taka(1250.5)).toBe('৳1,250.50'); expect(taka(499)).toBe('৳499'); expect(taka('45210')).toBe('৳45,210'); });
+
+describe('whole app navigator', () => {
+  test('signed out: first-run intro renders', async () => {
+    (global as any).__signedOut = true;
+    setLang('en');
+    const RootNavigator = require('../src/navigation/RootNavigator').default;
+    let tree!: renderer.ReactTestRenderer;
+    await act(async () => { tree = renderer.create(<ThemeProvider><RootNavigator /></ThemeProvider>); });
+    await act(async () => { await flush(); });
+    expect(textOf(tree)).toMatch(/Learn from the best/);
+    tree.unmount();
+    (global as any).__signedOut = false;
+  });
+  test.each(['student', 'teacher', 'admin'])('%s home + tab bar render', async (role) => {
+    (global as any).__role = role;
+    setLang('en');
+    const RootNavigator = require('../src/navigation/RootNavigator').default;
+    let tree!: renderer.ReactTestRenderer;
+    await act(async () => { tree = renderer.create(<ThemeProvider><RootNavigator /></ThemeProvider>); });
+    await act(async () => { await flush(); await flush(); });
+    const txt = textOf(tree);
+    expect(txt).toMatch(/Profile/);
+    tree.unmount();
+  });
+});

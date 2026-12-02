@@ -35,7 +35,9 @@ export default function OnboardingScreen({ navigation }: any) {
         </View>
       </View>
       <Animated.FlatList ref={list} data={SLIDES} horizontal pagingEnabled showsHorizontalScrollIndicator={false} keyExtractor={(i) => i.title}
-        onScroll={Animated.event([{ nativeEvent: { contentOffset: { x } } }], { useNativeDriver: true })}
+        // JS driver: the page dots animate `width`, which the native driver cannot animate (it blanked the app).
+        onScroll={Animated.event([{ nativeEvent: { contentOffset: { x } } }], { useNativeDriver: false })} scrollEventThrottle={16}
+        getItemLayout={(_, index) => ({ length: width, offset: width * index, index })}
         onMomentumScrollEnd={(e) => setPage(Math.round(e.nativeEvent.contentOffset.x / width))}
         renderItem={({ item, index }) => {
           const r = [(index - 1) * width, index * width, (index + 1) * width];
