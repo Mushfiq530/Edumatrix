@@ -1,4 +1,8 @@
 <resources>
     <color name="brand">#12333C</color>
     <color name="bg">#EEF3EE</color>
+    <!-- Logo teal: launcher icon background -->
+    <color name="ic_launcher_background">#01323D</color>
+    <!-- Window colour while the app starts: same as the opening animation's background -->
+    <color name="splash">#EEF3EE</color>
 </resources>

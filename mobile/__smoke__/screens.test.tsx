@@ -127,3 +127,18 @@ describe('whole app navigator', () => {
     tree.unmount();
   });
 });
+
+test('opening animation plays and hands over to the app', async () => {
+  jest.useFakeTimers();
+  const IntroAnimation = require('../src/components/IntroAnimation').default;
+  const onDone = jest.fn();
+  let tree!: renderer.ReactTestRenderer;
+  await act(async () => { tree = renderer.create(<IntroAnimation ready={false} onDone={onDone} />); });
+  await act(async () => { jest.advanceTimersByTime(5000); });
+  expect(onDone).not.toHaveBeenCalled(); // waits for the app to be ready
+  await act(async () => { tree.update(<IntroAnimation ready onDone={onDone} />); });
+  await act(async () => { jest.advanceTimersByTime(2000); });
+  expect(onDone).toHaveBeenCalledTimes(1);
+  tree.unmount();
+  jest.useRealTimers();
+});
